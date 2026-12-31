@@ -1,1 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sync-Tube</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #10131c;
+      color: white;
+      font-family: Arial, sans-serif;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    main {
+      width: 100%;
+      max-width: 480px;
+      background: #1c2230;
+      padding: 30px;
+      border-radius: 18px;
+      text-align: center;
+    }
+    h1 { color: #ff4545; margin-top: 0; }
+    p { color: #c4c9d4; }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 12px;
+      border-radius: 9px;
+      font-size: 16px;
+    }
+    input {
+      border: 1px solid #444d60;
+      background: #10131c;
+      color: white;
+    }
+    button {
+      border: 0;
+      background: #ff4545;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.secondary { background: #39445b; }
+    #message { margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Sync-Tube</h1>
+    <p>Regardez des vidéos YouTube ensemble, à distance.</p>
 
+    <button onclick="createRoom()">Créer un salon</button>
+
+    <p>Ou rejoindre un salon existant :</p>
+    <input id="roomCode" placeholder="Code du salon">
+    <button class="secondary" onclick="joinRoom()">Rejoindre</button>
+
+    <p id="message"></p>
+  </main>
+
+  <script>
+    function createRoom() {
+      const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+      document.getElementById("message").textContent =
+        "Salon créé : " + code + " (synchronisation à venir)";
+    }
+
+    function joinRoom() {
+      const code = document.getElementById("roomCode").value.trim();
+      document.getElementById("message").textContent = code
+        ? "Tentative de rejoindre le salon " + code
+        : "Entre un code de salon.";
+    }
+  </script>
+</body>
+</html>
