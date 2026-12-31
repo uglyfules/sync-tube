@@ -76,6 +76,32 @@
         ? "Tentative de rejoindre le salon " + code
         : "Entre un code de salon.";
     }
+  
   </script>
+  
+  <script type="module"> 
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  const firebaseConfig = {
+  apiKey: "AIzaSyCmCrgtETcaKiG-ewMVlIWk7rRPTKkKUOg",
+  authDomain: "sync-tube-9b092.firebaseapp.com",
+  projectId: "sync-tube-9b092",
+  storageBucket: "sync-tube-9b092.firebasestorage.app",
+  messagingSenderId: "155151548616",
+  appId: "1:155151548616:web:a14b15a5ac13ae7f1a25fd"
+};
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+console.log("Firebase connecté !");
+
+
+
+</script>
+
 </body>
 </html>
